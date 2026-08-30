@@ -60,6 +60,7 @@ class ApplicationCreate(BaseModel):
     mentorship_type: str  # "1:1" | "Group" | "Either"
     current_score: Optional[str] = None
     goal: Optional[str] = None
+    source: Optional[str] = None  # Which CTA button the lead came from
 
 
 class Application(BaseModel):
@@ -72,6 +73,7 @@ class Application(BaseModel):
     mentorship_type: str
     current_score: Optional[str] = None
     goal: Optional[str] = None
+    source: Optional[str] = None
     created_at: str
 
 

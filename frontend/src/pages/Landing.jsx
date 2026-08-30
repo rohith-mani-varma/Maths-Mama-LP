@@ -11,12 +11,21 @@ import {
   ShieldCheck,
   Timer,
   MessageCircle,
+  Linkedin,
+  Youtube,
+  Instagram,
   GraduationCap,
   Users,
   Flame,
   TrendingUp,
   Quote,
   ChevronRight,
+  Play,
+  Mail,
+  MapPin,
+  Phone,
+  ExternalLink,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,20 +36,29 @@ import {
 } from "@/components/ui/accordion";
 import ApplicationForm from "@/components/ApplicationForm";
 
-const HERO_BG =
-  "https://static.prod-images.emergentagent.com/jobs/2cb82809-e338-4877-aeff-d106161b54c0/images/134049fceecc4b624c87c1fbaf8436dac455f5538d8404546fd495713798e014.png";
-const TRANSFORM_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/2cb82809-e338-4877-aeff-d106161b54c0/images/ebdcc70b5a86f9ce9a6f1510c1736090227d3d2a2a07d0766022c184fc607915.png";
-const CLASSROOM_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/2cb82809-e338-4877-aeff-d106161b54c0/images/a1c64cf2789a69270f7db4c58dfdcd2bab0014d95a4002a73e81d5b713da6741.png";
-const STUDY_IMG =
-  "https://images.unsplash.com/photo-1713006615995-acc452dde2e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxmb2N1c2VkJTIwc3R1ZGVudCUyMHN0dWR5aW5nJTIwbGF0ZSUyMG5pZ2h0JTIwZGFya3xlbnwwfHx8fDE3NzgwNjk4ODJ8MA&ixlib=rb-4.1.0&q=85";
 
-// WhatsApp CTA - placeholder number
-const WA_NUMBER = "919999999999";
+const MENTOR_PHOTO = "/images/mentor-photo.jpg";
+const PROMO_BANNER = "/images/promo-banner.jpg";
+const PROMO_POSTER = "/images/promo-poster.jpg";
+
+const WA_NUMBER = "917448550397";
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
   "Hi Suraj sir, I'm interested in your JEE Maths Mentorship. Please guide me."
 )}`;
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/suraj-kumar-singh-iit-jee-advanced-maths-mentor";
+const YOUTUBE_URL = "https://www.youtube.com/@MATHSMAMASURAJSIR";
+const INSTAGRAM_URL = "https://www.instagram.com/mathsmamaedtech/";
+const WEBSITE_URL = "https://mathsmamasurajsir.com/";
+const TOPMATE_URL = "https://topmate.io/suraj_kumar_singh_499/";
+const EMAIL = "mathsmamaedtech@gmail.com";
+
+const SOCIAL_LINKS = [
+  { href: WA_LINK, label: "WhatsApp", icon: MessageCircle, testId: "footer-whatsapp" },
+  { href: LINKEDIN_URL, label: "LinkedIn", icon: Linkedin, testId: "footer-linkedin" },
+  { href: YOUTUBE_URL, label: "YouTube", icon: Youtube, testId: "footer-youtube" },
+  { href: INSTAGRAM_URL, label: "Instagram", icon: Instagram, testId: "footer-instagram" },
+];
 
 const PAIN_POINTS = [
   { icon: XCircle, text: "Practice Randomly" },
@@ -148,19 +166,27 @@ const FAQS = [
   },
   {
     q: "Will doubts be solved personally?",
-    a: "Yes. Personal guidance and doubt support are included in both 1:1 and small-group tracks.",
+    a: "Yes. 1:1 students get on-phone-call doubt clearing sessions. Group students get YouTube LIVE doubt sessions. Both tracks include WhatsApp support.",
   },
   {
     q: "Is this only for strong students?",
-    a: "No. This is designed to improve mathematical thinking at every level — from students stuck in basics to those aiming for top ranks.",
+    a: "No. This is designed to improve mathematical thinking at every level — from students stuck in basics to those aiming for top ranks. Classes 9–12, JEE Mains/Advanced, and Foundation levels are all covered.",
   },
   {
     q: "Will classes be LIVE?",
-    a: "Yes. All sessions are LIVE and fully interactive so you can ask questions in real time.",
+    a: "Yes. All sessions are LIVE and fully interactive so you can ask questions in real time. We encourage two-way communication and doubts after every 10 minutes of teaching.",
   },
   {
     q: "Is this better than generic coaching?",
     a: "This mentorship focuses on personal improvement, strategic thinking and real execution — not just delivering theory like regular coaching.",
+  },
+  {
+    q: "Can I book a free demo class first?",
+    a: "Absolutely. Book your free demo with Suraj sir on Topmate or WhatsApp. You'll experience the storytelling-based teaching approach firsthand.",
+  },
+  {
+    q: "What study material will I get?",
+    a: "You get Kota's updated study material, daily quality DPPs, short notes for revision, topic-wise PYQs (JEE Mains & Advanced last 15 years), and separate test papers for mock practice.",
   },
 ];
 
@@ -201,6 +227,26 @@ function SectionLabel({ children }) {
     <div className="inline-flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-[0.28em] text-[#FFD700] font-semibold mb-5">
       <span className="inline-block w-6 h-[1px] bg-[#FFD700]" />
       {children}
+    </div>
+  );
+}
+
+function SocialLinks({ className = "" }) {
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      {SOCIAL_LINKS.map(({ href, label, icon: Icon, testId }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid={testId}
+          aria-label={label}
+          className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#FFD700]/40 hover:bg-white/5 transition-colors"
+        >
+          <Icon className="h-4 w-4" />
+        </a>
+      ))}
     </div>
   );
 }
@@ -252,7 +298,9 @@ export default function Landing() {
             <a href="#mentorship" className="hover:text-white">Mentorship</a>
             <a href="#learn" className="hover:text-white">Curriculum</a>
             <a href="#results" className="hover:text-white">Results</a>
+            <a href="#youtube" className="hover:text-white">YouTube</a>
             <a href="#faq" className="hover:text-white">FAQ</a>
+            <SocialLinks />
           </nav>
           <Button
             onClick={() => openForm("nav")}
@@ -266,13 +314,7 @@ export default function Landing() {
 
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-center noise overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={HERO_BG}
-            alt=""
-            className="w-full h-full object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/60 via-[#0A0A0A]/80 to-[#0A0A0A]" />
+        <div className="absolute inset-0 hero-gradient">
           <div className="absolute inset-0 grid-pattern opacity-40" />
         </div>
 
@@ -376,7 +418,11 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="relative rounded-xl overflow-hidden border border-white/10">
-              <img src={CLASSROOM_IMG} alt="Classroom focus" className="w-full h-[420px] object-cover" />
+              <img
+                src={MENTOR_PHOTO}
+                alt="Suraj Kumar Singh — JEE Maths mentor"
+                className="w-full h-[420px] object-cover object-top"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-[#FFD700] mb-1">
@@ -394,9 +440,21 @@ export default function Landing() {
               <span className="text-[#FFD700]">How To Actually Think In Maths.</span>
             </h2>
             <p className="mt-5 text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl">
-              Years inside Kota's highest-performing Maths classrooms. Thousands of students
-              trained in structured thinking, speed, accuracy and exam-day execution.
+              Trained under legendary <span className="text-white font-medium">Mr. V.K. Bansal Sir</span> (Founder of Bansal Classes) in Kota.
+              Suraj sir uses a unique <span className="text-white font-medium">Storytelling & Real-Life Analogy Approach</span> —
+              turning vectors into cricket shots, calculus into traffic flows — making complex concepts unforgettable.
+              Thousands of JEE Mains ranks and multiple double-digit JEE Advanced ranks.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Ex Bansal Classes Kota", "Ex Aakash", "Ex Sri Chaitanya S60 Faculty", "Trained Under V.K. Bansal Sir"].map((c) => (
+                <span
+                  key={c}
+                  className="text-[10px] md:text-xs uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border border-[#FFD700]/25 bg-[#FFD700]/5 text-[#FFD700] font-medium"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { icon: Brain, t: "Mathematical Thinking" },
@@ -524,6 +582,14 @@ export default function Landing() {
             <br />
             <span className="text-gray-500">Both Built For Serious Aspirants.</span>
           </h2>
+
+          <div className="mt-10 max-w-3xl mx-auto rounded-2xl overflow-hidden border border-white/10 bg-[#141414]">
+            <img
+              src={PROMO_BANNER}
+              alt="Maths Mama Edtech — 1:1 mentorship ₹999/hour, group classes ₹5000/month"
+              className="w-full h-auto object-contain"
+            />
+          </div>
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
             {/* 1:1 Card - premium */}
@@ -686,9 +752,6 @@ export default function Landing() {
             <p className="mt-5 text-gray-300 text-base md:text-lg">
               Here's how students typically transform within the mentorship.
             </p>
-            <div className="mt-8 rounded-xl overflow-hidden border border-white/10">
-              <img src={TRANSFORM_IMG} alt="Performance graph" className="w-full h-56 object-cover" />
-            </div>
           </div>
           <div className="lg:col-span-7">
             <div className="rounded-xl overflow-hidden border border-white/10">
@@ -783,17 +846,12 @@ export default function Landing() {
             </ul>
           </div>
           <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden border border-white/10">
-              <img src={STUDY_IMG} alt="Late-night JEE prep" className="w-full h-[520px] object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <div className="font-display text-2xl md:text-3xl">
-                  Think Smarter. Solve Faster. Perform Better.
-                </div>
-                <div className="text-sm text-gray-300 mt-2">
-                  Personal JEE Maths mentorship — the Kota way.
-                </div>
-              </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#141414]">
+              <img
+                src={PROMO_POSTER}
+                alt="Maths Mama Edtech — IIT JEE Mathematics mentorship, pricing and free demo"
+                className="w-full h-auto max-h-[640px] object-contain mx-auto"
+              />
             </div>
           </div>
         </div>
@@ -829,6 +887,110 @@ export default function Landing() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* YOUTUBE MASTERCLASS SECTION */}
+      <section id="youtube" className="relative py-20 md:py-28 border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <SectionLabel>Free Content on YouTube</SectionLabel>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] max-w-4xl leading-[1.1]">
+            Watch Suraj Sir{" "}
+            <span className="text-[#FFD700]">Teach on YouTube — Free.</span>
+          </h2>
+          <p className="mt-5 text-gray-300 text-base md:text-lg max-w-2xl">
+            Bhagao Maths Ka Bhoot! Subscribe to @MATHSMAMASURAJSIR for free JEE Maths
+            strategies, PYQ solving, exam fear management, and the storytelling approach to Mathematics.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {[
+              {
+                title: "JEE Mains 2026 Strategy",
+                desc: "Complete Maths strategy for January session — topic priorities, time management and scoring plan.",
+                tag: "Strategy",
+              },
+              {
+                title: "Crack JEE Advanced Series",
+                desc: "Step-by-step solving of Advanced PYQs with multiple methods — learn how rankers actually think.",
+                tag: "Advanced",
+              },
+              {
+                title: "Exam Fear Management",
+                desc: "Live sessions on countering exam fear, nervousness and pressure handling during 3-hour tests.",
+                tag: "Mindset",
+              },
+              {
+                title: "PYQ Masterclass",
+                desc: "Topic-wise JEE Mains & Advanced Previous Year Questions solved with shortcuts and patterns.",
+                tag: "PYQs",
+              },
+              {
+                title: "Storytelling Maths",
+                desc: "Understand WHY behind formulas — Trigonometry, Calculus, Algebra explained through real-life stories.",
+                tag: "Concepts",
+              },
+              {
+                title: "Daily Shorts & Tips",
+                desc: "Quick tricks, common mistake warnings, and 'how to think' approaches for JEE problems.",
+                tag: "Quick Tips",
+              },
+            ].map((v, i) => (
+              <a
+                key={i}
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-white/10 rounded-xl p-6 bg-white/[0.02] hover:border-red-500/40 hover:-translate-y-1 transition-all cursor-pointer"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-red-400 font-semibold">
+                    {v.tag}
+                  </span>
+                  <Play className="h-4 w-4 text-red-400 group-hover:text-red-300" />
+                </div>
+                <h3 className="mt-3 font-display text-lg md:text-xl tracking-tight group-hover:text-red-300 transition-colors">
+                  {v.title}
+                </h3>
+                <p className="mt-2 text-sm text-gray-400 leading-relaxed">{v.desc}</p>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3 items-center">
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="youtube-subscribe-button"
+              className="inline-flex items-center gap-2 h-12 px-7 rounded-md bg-red-600 hover:bg-red-700 text-white font-semibold uppercase tracking-wider text-sm transition-colors"
+            >
+              <Youtube className="h-5 w-5" />
+              Subscribe on YouTube
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="instagram-follow-button"
+              className="inline-flex items-center gap-2 h-12 px-7 rounded-md bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 hover:opacity-90 text-white font-semibold uppercase tracking-wider text-sm transition-opacity"
+            >
+              <Instagram className="h-5 w-5" />
+              Follow on Instagram
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={TOPMATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="free-demo-button"
+              className="inline-flex items-center gap-2 h-12 px-7 rounded-md border border-[#FFD700]/40 text-[#FFD700] font-semibold uppercase tracking-wider text-sm hover:bg-[#FFD700]/10 transition-colors"
+            >
+              <BookOpen className="h-4 w-4" />
+              Book Free Demo Class
+            </a>
           </div>
         </div>
       </section>
@@ -930,28 +1092,80 @@ export default function Landing() {
       <section className="relative overflow-hidden pt-16 md:pt-24 pb-10 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="font-display font-semibold tracking-[-0.05em] leading-[0.85] text-[16vw] md:text-[12vw] text-white/[0.07] select-none pointer-events-none">
-            SURAJ.
+            MATHS MAMA.
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#0A0A0A] py-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-[#FFD700] flex items-center justify-center text-black font-display font-bold">
-              S
+      <footer className="bg-[#0A0A0A] py-14">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+            {/* Brand */}
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 rounded-md bg-[#FFD700] flex items-center justify-center text-black font-display font-bold">
+                  S
+                </div>
+                <div>
+                  <div className="font-display text-base tracking-tight">Maths Mama Edtech</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Bhagao Maths Ka Bhoot!</div>
+                </div>
+              </div>
+              <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
+                Learn Maths by Storytelling Method and Real Life Based Examples.
+                Founded by Suraj Kumar Singh — Kota Expert with 12+ years of JEE Maths mastery.
+              </p>
+              <SocialLinks className="mt-5" />
             </div>
-            <div className="text-sm text-gray-400">
-              © {new Date().getFullYear()} Suraj Kumar Singh Mathematics Mentorship.
+
+            {/* Quick Links */}
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-gray-500 font-semibold mb-5">Quick Links</div>
+              <div className="space-y-3 text-sm text-gray-400">
+                <a href="#mentorship" className="block hover:text-white transition-colors">Mentorship Programs</a>
+                <a href="#learn" className="block hover:text-white transition-colors">Curriculum & Pillars</a>
+                <a href="#results" className="block hover:text-white transition-colors">Results & Experience</a>
+                <a href="#youtube" className="block hover:text-white transition-colors">Free YouTube Content</a>
+                <a href="#faq" className="block hover:text-white transition-colors">FAQ</a>
+                <a href={TOPMATE_URL} target="_blank" rel="noopener noreferrer" className="block hover:text-[#FFD700] text-[#FFD700]/70 transition-colors">Book Free Demo Class →</a>
+              </div>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-gray-500 font-semibold mb-5">Contact</div>
+              <div className="space-y-4 text-sm text-gray-400">
+                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
+                  <Phone className="h-4 w-4 text-green-400 shrink-0" />
+                  +91 7448550397 (WhatsApp)
+                </a>
+                <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 hover:text-white transition-colors">
+                  <Mail className="h-4 w-4 text-[#FFD700] shrink-0" />
+                  {EMAIL}
+                </a>
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-4 w-4 text-gray-500 shrink-0 mt-0.5" />
+                  <span>J.P. Nagar Phase 8, Bengaluru 560076, Karnataka, India</span>
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.18em] text-gray-600 mt-2">
+                  Mon–Sat • 6:00 AM – 9:00 PM
+                </div>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-5 text-xs uppercase tracking-[0.2em] text-gray-500">
-            <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Terms</a>
-            <a href="#" className="hover:text-white">Contact</a>
-            <a href="#" className="hover:text-white">Refund</a>
-            <a href="/admin/login" className="hover:text-white">Admin</a>
+
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 mt-10 border-t border-white/5">
+            <div className="text-xs text-gray-500">
+              © {new Date().getFullYear()} Maths Mama Edtech — Suraj Kumar Singh. All rights reserved.
+            </div>
+            <div className="flex items-center gap-5 text-xs uppercase tracking-[0.2em] text-gray-500">
+              <a href="#" className="hover:text-white">Privacy</a>
+              <a href="#" className="hover:text-white">Terms</a>
+              <a href="#" className="hover:text-white">Refund</a>
+              <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Main Website</a>
+              <a href="/admin/login" className="hover:text-white">Admin</a>
+            </div>
           </div>
         </div>
       </footer>

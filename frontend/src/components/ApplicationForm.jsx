@@ -72,7 +72,7 @@ export default function ApplicationForm({ open, onOpenChange, source = "hero" })
 
   const onSubmit = async (data) => {
     try {
-      await http.post("/applications", data);
+      await http.post("/applications", { ...data, source });
       setSubmitted(true);
       toast.success("Application received. Suraj sir's team will call you shortly.");
     } catch (e) {

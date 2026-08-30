@@ -86,3 +86,8 @@ android-sdk/
 credentials.json
 *.key
 .credentials
+
+# Raw root image uploads
+/*.jpeg
+/*.jpg
+/*.png
